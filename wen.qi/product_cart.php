@@ -15,20 +15,25 @@ $page_title = "Shopping bag";
 
 	<?php include "parts/header.php" ?>
 
-	<div class="container">
-		<h1>Shopping bag <?php if (count($items) > 0) { ?><small class="supporting"><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></small><?php } ?></h1>
-		<hr>
+	<div class="container cart-page">
+		<div class="cart-title">
+			<h1>Shopping bag <?php if (count($items) > 0) { ?><small><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></small><?php } ?></h1>
+		</div>
 
 		<?php showMessage() ?>
 
 		<?php if (count($items) == 0) { ?>
 
-			<p>Your bag is empty. <a href="product_list.php">Continue shopping &rsaquo;</a></p>
+			<div class="empty-cart">
+				<h2>Your bag is waiting for a story.</h2>
+				<p>Explore objects shaped by remarkable places and hands.</p>
+				<a href="product_list.php" class="button">Browse the collection</a>
+			</div>
 
 		<?php } else { ?>
 
-		<div class="grid gap">
-			<div class="col-xs-12 col-md-8">
+		<div class="grid gap md-large cart-grid">
+			<div class="col-xs-12 col-lg-8">
 				<?php foreach ($items as $item) { ?>
 					<?php $product = $item->product ?>
 					<div class="cart-item">
@@ -60,24 +65,24 @@ $page_title = "Shopping bag";
 					</div>
 				<?php } ?>
 			</div>
-			<div class="col-xs-12 col-md-4">
-				<div class="card soft">
-					<div class="display-flex flex-align-center">
-						<h4 class="flex-stretch">Order summary</h4>
-						<span><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></span>
+			<div class="col-xs-12 col-lg-4">
+				<div class="summary-card">
+					<div class="summary-heading">
+						<h2>Order summary</h2>
+						<strong><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></strong>
 					</div>
 					<table class="table">
 						<tbody>
 							<tr><td>Subtotal</td><td><?php echo money($totals->subtotal) ?></td></tr>
 							<tr><td>Shipping</td><td>Free</td></tr>
 							<tr><td>Estimated tax</td><td><?php echo money($totals->tax) ?></td></tr>
-							<tr><td><strong>Estimated total</strong></td><td><strong><?php echo money($totals->total) ?></strong></td></tr>
+							<tr class="total"><td>Estimated total</td><td><strong><?php echo money($totals->total) ?></strong></td></tr>
 						</tbody>
 					</table>
 					<div class="form-control">
-						<a href="product_checkout.php" class="form-button primary button-split"><span>Continue to checkout</span><span>&rsaquo;</span></a>
+						<a href="product_checkout.php" class="form-button primary"><span>Continue to checkout</span><?php echo arrowIcon() ?></a>
 					</div>
-					<p class="supporting center">Secure checkout &middot; 30-day returns</p>
+					<p class="secure-note"><img src="img/icons/confirmed.svg" alt="" width="16" height="16">Secure checkout &middot; 30-day returns</p>
 				</div>
 			</div>
 		</div>

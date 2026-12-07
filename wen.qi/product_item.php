@@ -24,8 +24,8 @@ if ($product) {
 
 	<?php include "parts/header.php" ?>
 
-	<div class="container">
-		<p><a href="product_list.php">&larr; Back to collection</a></p>
+	<div class="container product-page">
+		<p class="back-link"><a href="product_list.php">&larr; Back to collection</a></p>
 
 		<?php showMessage() ?>
 
@@ -36,31 +36,26 @@ if ($product) {
 
 		<?php } else { ?>
 
-		<div class="grid gap">
-			<div class="col-xs-12 col-md-7">
+		<div class="grid gap md-large">
+			<div class="col-xs-12 col-lg-7">
 				<figure class="figure product item-photo">
 					<img id="gallery-big" src="<?php echo htmlspecialchars($images[0]) ?>" alt="<?php echo htmlspecialchars($product->name) ?>">
-					<?php if (count($images) > 1) { ?>
-						<button type="button" class="gallery-arrow gallery-prev" aria-label="Previous photo">&lsaquo;</button>
-						<button type="button" class="gallery-arrow gallery-next" aria-label="Next photo">&rsaquo;</button>
-					<?php } ?>
 				</figure>
 				<?php if (count($images) > 1) { ?>
-					<div class="gallery-thumbs">
-						<?php foreach ($images as $i => $image) { ?>
-							<img class="thumb <?php echo $i == 0 ? 'active' : '' ?>" src="<?php echo htmlspecialchars($image) ?>" alt="Photo <?php echo $i + 1 ?> of <?php echo htmlspecialchars($product->name) ?>">
+					<div class="grid gap gallery-thumbs">
+						<?php foreach (array_slice($images, 1) as $i => $image) { ?>
+							<img class="thumb col-xs-6" src="<?php echo htmlspecialchars($image) ?>" alt="Photo <?php echo $i + 2 ?> of <?php echo htmlspecialchars($product->name) ?>">
 						<?php } ?>
 					</div>
 				<?php } ?>
 			</div>
-			<div class="col-xs-12 col-md-5">
+			<div class="col-xs-12 col-lg-5 detail-copy">
 				<p class="eyebrow"><?php echo htmlspecialchars($product->origin) ?> &middot; <?php echo htmlspecialchars($product->craft) ?></p>
-				<h1><?php echo htmlspecialchars($product->name) ?></h1>
-				<p class="price"><?php echo money($product->price) ?></p>
-				<p><?php echo nl2br(htmlspecialchars($product->description)) ?></p>
-				<hr>
-				<div class="display-flex">
-					<strong class="flex-stretch">Finish</strong>
+				<h1 class="detail-title"><?php echo htmlspecialchars($product->name) ?></h1>
+				<p class="detail-price"><?php echo money($product->price) ?></p>
+				<p class="detail-description"><?php echo nl2br(htmlspecialchars($product->description)) ?></p>
+				<div class="detail-option">
+					<strong>Finish</strong>
 					<span><?php echo htmlspecialchars($product->finish) ?></span>
 				</div>
 

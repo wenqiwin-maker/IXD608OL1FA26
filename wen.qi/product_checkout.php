@@ -19,116 +19,82 @@ $page_title = "Checkout";
 
 	<?php include "parts/header.php" ?>
 
-	<div class="container">
-		<p><a href="product_cart.php">&larr; Back to shopping bag</a></p>
-		<h1>Checkout</h1>
+	<div class="container checkout-page">
+		<p class="back-link"><a href="product_cart.php">&larr; Back to shopping bag</a></p>
+		<h1 class="page-title">Checkout</h1>
 
 		<form action="product_confirmation.php" method="post">
-			<div class="grid gap">
-				<div class="col-xs-12 col-md-8">
+			<div class="grid gap md-large">
+				<div class="col-xs-12 col-lg-8">
 
-					<h3>Contact</h3>
-					<div class="form-control">
-						<label class="form-label" for="email">Email address</label>
-						<input class="form-input" type="email" id="email" name="email" required>
-					</div>
+					<section class="form-section">
+						<h2>Contact</h2>
+						<label class="field"><span>Email address</span><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+					</section>
 
-					<hr>
-					<h3>Shipping address</h3>
-					<div class="form-control">
-						<label class="form-label" for="first_name">First name</label>
-						<input class="form-input" type="text" id="first_name" name="first_name" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="last_name">Last name</label>
-						<input class="form-input" type="text" id="last_name" name="last_name" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="street">Street address</label>
-						<input class="form-input" type="text" id="street" name="street" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="city">City</label>
-						<input class="form-input" type="text" id="city" name="city" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="state">State</label>
-						<input class="form-input" type="text" id="state" name="state" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="zip">ZIP code</label>
-						<input class="form-input" type="text" id="zip" name="zip" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="country">Country</label>
-						<div class="form-select">
+					<section class="form-section">
+						<h2>Shipping address</h2>
+						<label class="field"><span>First name</span><input type="text" id="first_name" name="first_name" placeholder="First name" autocomplete="given-name" required></label>
+						<label class="field"><span>Last name</span><input type="text" id="last_name" name="last_name" placeholder="Last name" autocomplete="family-name" required></label>
+						<label class="field"><span>Street address</span><input type="text" id="street" name="street" placeholder="Street and number" autocomplete="street-address" required></label>
+						<label class="field"><span>City</span><input type="text" id="city" name="city" placeholder="City" autocomplete="address-level2" required></label>
+						<label class="field"><span>State</span><input type="text" id="state" name="state" placeholder="State" autocomplete="address-level1" required></label>
+						<label class="field"><span>ZIP code</span><input type="text" id="zip" name="zip" placeholder="ZIP code" autocomplete="postal-code" required></label>
+						<label class="field">
+							<span>Country</span>
 							<select id="country" name="country">
 								<option>United States</option>
 								<option>Canada</option>
 								<option>Mexico</option>
 							</select>
-						</div>
-					</div>
-
-					<hr>
-					<h3>Shipping method</h3>
-					<?php foreach ($methods as $value => $method) { ?>
-						<label class="ship-option">
-							<input type="radio" name="shipping" value="<?php echo $value ?>" data-cost="<?php echo $method->cost ?>" <?php echo $value == "standard" ? "checked" : "" ?>>
-							<span class="flex-stretch"><strong><?php echo $method->name ?></strong><br><span class="supporting">Arrives by <?php echo date("D, F j", strtotime("+" . $method->days . " days")) ?></span></span>
-							<span><?php echo $method->cost == 0 ? "Free" : money($method->cost) ?></span>
 						</label>
-					<?php } ?>
 
-					<hr>
-					<h3>Payment</h3>
-					<!-- no name on these inputs, so the card details are never sent anywhere -->
-					<div class="form-control">
-						<label class="form-label" for="card">Card number</label>
-						<input class="form-input" type="text" id="card" inputmode="numeric" placeholder="1234 5678 9012 3456" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="expiry">Expiration</label>
-						<input class="form-input" type="text" id="expiry" placeholder="MM / YY" required>
-					</div>
-					<div class="form-control">
-						<label class="form-label" for="cvc">Security code</label>
-						<input class="form-input" type="text" id="cvc" inputmode="numeric" required>
-					</div>
+						<fieldset class="shipping-method">
+							<legend>Shipping method</legend>
+							<?php foreach ($methods as $value => $method) { ?>
+								<label class="shipping-option">
+									<input type="radio" name="shipping" value="<?php echo $value ?>" data-cost="<?php echo $method->cost ?>" <?php echo $value == "standard" ? "checked" : "" ?>>
+									<span class="flex-stretch"><strong><?php echo $method->name ?></strong><small>Arrives in <?php echo $method->days ?> days</small></span>
+									<strong><?php echo $method->cost == 0 ? "Free" : money($method->cost) . ".00" ?></strong>
+								</label>
+							<?php } ?>
+						</fieldset>
+					</section>
+
+					<section class="form-section">
+						<h2>Payment</h2>
+						<!-- no name on these inputs, so the card details are never sent anywhere -->
+						<label class="field"><span>Card number</span><input type="text" id="card" inputmode="numeric" placeholder="1234 5678 9012 3456" required></label>
+						<label class="field"><span>Expiration</span><input type="text" id="expiry" placeholder="MM / YY" required></label>
+						<label class="field"><span>Security code</span><input type="text" id="cvc" inputmode="numeric" placeholder="CVC" required></label>
+					</section>
 				</div>
 
-				<div class="col-xs-12 col-md-4">
-					<div class="card soft" id="summary" data-subtotal="<?php echo $totals->subtotal ?>" data-tax="<?php echo $totals->tax ?>">
-						<div class="display-flex flex-align-center">
-							<h4 class="flex-stretch">Order summary</h4>
-							<span><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></span>
+				<div class="col-xs-12 col-lg-4">
+					<aside class="summary-card" id="summary" data-subtotal="<?php echo $totals->subtotal ?>" data-tax="<?php echo $totals->tax ?>">
+						<div class="summary-heading">
+							<h2>Order summary</h2>
+							<strong><?php echo cartCount() ?> <?php echo cartCount() == 1 ? "item" : "items" ?></strong>
 						</div>
 						<?php foreach ($items as $item) { ?>
-							<div class="cart-item">
+							<div class="summary-product">
 								<img src="<?php echo htmlspecialchars($item->product->image) ?>" alt="<?php echo htmlspecialchars($item->product->name) ?>">
 								<div class="flex-stretch">
 									<strong><?php echo htmlspecialchars($item->product->name) ?></strong>
-									<?php if (count($item->choices) > 0) { ?>
-										<p class="supporting"><?php echo choicesText($item->choices) ?></p>
-									<?php } ?>
-									<p class="supporting">Qty <?php echo $item->amount ?></p>
+									<span><?php echo count($item->choices) > 0 ? choicesText($item->choices) . " &middot; " : "" ?>Qty <?php echo $item->amount ?></span>
 								</div>
-								<div class="price"><?php echo money($item->total) ?></div>
+								<strong><?php echo money($item->total) ?></strong>
 							</div>
 						<?php } ?>
-						<table class="table">
-							<tbody>
-								<tr><td>Subtotal</td><td><?php echo money($totals->subtotal) ?></td></tr>
-								<tr><td>Shipping</td><td id="shipping">Complimentary</td></tr>
-								<tr><td>Tax</td><td><?php echo money($totals->tax) ?></td></tr>
-								<tr><td><strong>Total</strong></td><td><strong id="total"><?php echo money($totals->total) ?></strong></td></tr>
-							</tbody>
-						</table>
-						<div class="form-control">
-							<button type="submit" class="form-button primary button-split"><span>Place order</span><span>&rsaquo;</span></button>
+						<div class="purchase-totals">
+							<div><span>Subtotal</span><span><?php echo money($totals->subtotal) ?></span></div>
+							<div><span>Shipping</span><span id="shipping">Complimentary</span></div>
+							<div><span>Tax</span><span><?php echo money($totals->tax) ?></span></div>
+							<div class="purchase-total"><span>Total</span><strong id="total"><?php echo money($totals->total) ?></strong></div>
 						</div>
-						<p class="supporting center">Secure payment &middot; 30-day returns</p>
-					</div>
+						<button type="submit" class="form-button primary button-split"><span>Place order</span><?php echo arrowIcon() ?></button>
+						<p class="secure-note"><img src="img/icons/confirmed.svg" alt="" width="16" height="16">Secure payment &middot; 30-day returns</p>
+					</aside>
 				</div>
 			</div>
 		</form>

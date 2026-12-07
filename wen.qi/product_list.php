@@ -16,10 +16,12 @@ $sort_label = sortChoices()[$params["sort"]][0];
 
 	<?php include "parts/header.php" ?>
 
-	<div class="container">
-		<p class="eyebrow">The collection</p>
-		<h1>Objects with a place, craft, and story.</h1>
-		<p>Useful, beautiful things selected from workshops and traditions around the world.</p>
+	<div class="container shop-page">
+		<div class="shop-intro">
+			<p class="eyebrow">The collection</p>
+			<h1>Objects with a place,<br>craft, and story.</h1>
+			<p>Useful, beautiful things selected from workshops and traditions around the world.</p>
+		</div>
 
 		<?php showMessage() ?>
 
@@ -28,17 +30,21 @@ $sort_label = sortChoices()[$params["sort"]][0];
 
 			<div class="chips" id="active-filters"></div>
 
-			<p class="supporting result-summary" id="result-summary" aria-live="polite">
+			<p class="sr-only" id="result-summary" aria-live="polite">
 				<?php echo count($products) ?> <?php echo count($products) == 1 ? "object" : "objects" ?><?php if ($search != "") { ?> for &ldquo;<?php echo htmlspecialchars($search) ?>&rdquo;<?php } ?>
 			</p>
 
 			<div id="product-grid">
 				<?php if (count($products) == 0) { ?>
-					<p>No objects match that search. <a href="product_list.php">See everything &rsaquo;</a></p>
+					<div class="shop-empty">
+						<h2>No objects found.</h2>
+						<p>Try changing or clearing the selected filters.</p>
+						<a href="product_list.php" class="button">Clear filters</a>
+					</div>
 				<?php } else { ?>
-					<div class="grid gap">
+					<div class="grid gap md-large shop-grid">
 						<?php foreach ($products as $product) { ?>
-							<div class="col-xs-6 col-md-4"><?php productCard($product) ?></div>
+							<div class="col-xs-6 col-lg-4"><?php productCard($product) ?></div>
 						<?php } ?>
 					</div>
 				<?php } ?>

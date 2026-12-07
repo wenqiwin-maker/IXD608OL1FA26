@@ -80,20 +80,35 @@ function money($amount) {
 	return "$" . number_format($amount, 2);
 }
 
-// Print one product card linking to its item page
+// Returns "active" when the visitor is on one of $pages, so the header can underline that link.
+function activeClass($pages) {
+	$here = basename($_SERVER["SCRIPT_NAME"]);
+	if (in_array($here, $pages)) {
+		return "active";
+	}
+	return "";
+}
+
+function arrowIcon($size = 18) {
+	return '<svg class="arrow-icon" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+}
+
 function productCard($product) {
-	$id = $product->id;
+	$id = (int) $product->id;
 	$name = htmlspecialchars($product->name);
-	echo '<figure class="figure product">';
+	echo '<article class="product-card">';
 	echo '<div class="image-wrap">';
-	echo '<a href="product_item.php?id=' . $id . '"><img src="' . htmlspecialchars($product->image) . '" alt="' . $name . '"></a>';
-	echo '<div class="favorite heart-overlay"><input type="checkbox" id="favorite-' . $id . '"><label for="favorite-' . $id . '">&hearts;</label></div>';
+	echo '<a href="product_item.php?id=' . $id . '"><img class="product-photo" src="' . htmlspecialchars($product->image) . '" alt="' . $name . '"></a>';
+	echo '<div class="favorite heart-overlay"><input type="checkbox" id="favorite-' . $id . '"><label for="favorite-' . $id . '"><img src="img/icons/heart.svg" alt="" width="20" height="20"><span class="sr-only">Save ' . $name . '</span></label></div>';
+	if ($product->stock > 0) {
+		echo '<form class="quick-add-form" action="product_actions.php?action=add-to-cart" method="post"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="amount" value="1"><button type="submit" class="quick-add"><span>Quick add to cart</span><span>+</span></button></form>';
+	}
 	echo '</div>';
-	echo '<figcaption>';
-	echo '<div class="display-flex"><div class="content-heading flex-stretch">' . $name . '</div><div class="price flex-none">' . money($product->price) . '</div></div>';
-	echo '<div class="supporting">' . htmlspecialchars($product->origin) . '</div>';
-	echo '</figcaption>';
-	echo '</figure>';
+	echo '<a class="product-info" href="product_item.php?id=' . $id . '">';
+	echo '<span><strong>' . $name . '</strong><small>' . htmlspecialchars($product->origin) . '</small></span>';
+	echo '<span class="price">' . money($product->price) . '</span>';
+	echo '</a>';
+	echo '</article>';
 }
 
 // Get the product for ?id= in the address. Use $default when there is no valid id.
@@ -130,7 +145,7 @@ function getRecommendations($products, $limit = 3) {
 	return pdoQuery($sql, array_merge($ids, $values))->fetchAll();
 }
 
-function showRecommendations($products, $title = "You may also like") {
+function showRecommendations($products) {
 	$recommended = getRecommendations($products);
 	if (count($recommended) > 0) {
 		include "parts/recommendations.php";

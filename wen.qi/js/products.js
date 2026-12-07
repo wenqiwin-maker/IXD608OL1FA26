@@ -53,19 +53,21 @@ function money(amount) {
 }
 
 function productCard(product) {
+	var quickAdd = product.stock > 0
+		? `<form class="quick-add-form" action="product_actions.php?action=add-to-cart" method="post"><input type="hidden" name="id" value="${product.id}"><input type="hidden" name="amount" value="1"><button type="submit" class="quick-add"><span>Quick add to cart</span><span>+</span></button></form>`
+		: "";
 	return `
-	<div class="col-xs-6 col-md-4">
-		<figure class="figure product">
-			<div class="image-wrap">
-				<a href="product_item.php?id=${product.id}"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></a>
-				<div class="favorite heart-overlay"><input type="checkbox" id="favorite-${product.id}"><label for="favorite-${product.id}">&hearts;</label></div>
-			</div>
-			<figcaption>
-				<div class="display-flex"><div class="content-heading flex-stretch">${escapeHtml(product.name)}</div><div class="price flex-none">${money(product.price)}</div></div>
-				<div class="supporting">${escapeHtml(product.origin)}</div>
-			</figcaption>
-		</figure>
-	</div>`;
+	<article class="product-card">
+		<div class="image-wrap">
+			<a href="product_item.php?id=${product.id}"><img class="product-photo" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}"></a>
+			<div class="favorite heart-overlay"><input type="checkbox" id="favorite-${product.id}"><label for="favorite-${product.id}"><img src="img/icons/heart.svg" alt="" width="20" height="20"><span class="sr-only">Save ${escapeHtml(product.name)}</span></label></div>
+			${quickAdd}
+		</div>
+		<a class="product-info" href="product_item.php?id=${product.id}">
+			<span><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.origin)}</small></span>
+			<span class="price">${money(product.price)}</span>
+		</a>
+	</article>`;
 }
 
 function menuTemplate(label, key, choices, extraClass) {
@@ -75,7 +77,7 @@ function menuTemplate(label, key, choices, extraClass) {
 	var isFilter = key != "sort";
 	var pillText = escapeHtml(label) + (chosen && isFilter ? ": " + escapeHtml(chosen.label) : "");
 	if (!isFilter) {
-		pillText = "Sort <strong>" + escapeHtml(chosen ? chosen.label : "Featured") + "</strong>";
+		pillText = '<img src="img/icons/filter.svg" alt="" width="18" height="18">Sort <strong>' + escapeHtml(chosen ? chosen.label : "Featured") + "</strong>";
 	}
 
 	var links = choices.map(function(choice) {
@@ -87,7 +89,7 @@ function menuTemplate(label, key, choices, extraClass) {
 
 	return `
 	<details class="menu ${extraClass}">
-		<summary class="pill ${isFilter && chosen ? "active" : ""}">${pillText} <span class="arrow">&#9662;</span></summary>
+		<summary class="pill ${isFilter && chosen ? "active" : ""}">${pillText} <span aria-hidden="true">&#9662;</span></summary>
 		<div class="menu-list">${links}</div>
 	</details>`;
 }
@@ -144,9 +146,12 @@ function draw(data) {
 	document.getElementById("result-summary").innerHTML = summary;
 
 	if (data.count == 0) {
-		grid.innerHTML = `<p>No objects match that search. <a href="product_list.php" data-clear>See everything &rsaquo;</a></p>`;
+		grid.innerHTML = `<div class="shop-empty"><h2>No objects found.</h2><p>Try changing or clearing the selected filters.</p><a href="product_list.php" data-clear class="button">Clear filters</a></div>`;
 	} else {
-		grid.innerHTML = `<div class="grid gap">${data.products.map(productCard).join("")}</div>`;
+		var cards = data.products.map(function(product) {
+			return `<div class="col-xs-6 col-lg-4">${productCard(product)}</div>`;
+		});
+		grid.innerHTML = `<div class="grid gap md-large shop-grid">${cards.join("")}</div>`;
 	}
 }
 
